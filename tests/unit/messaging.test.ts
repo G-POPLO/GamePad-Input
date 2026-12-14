@@ -31,11 +31,12 @@ describe('sendRuntimeMessage', () => {
   });
 
   it('rejects when chrome.runtime.lastError is set', async () => {
+    const runtime = chrome.runtime as unknown as { lastError?: { message: string } };
     (chrome.runtime.sendMessage as ReturnType<typeof vi.fn>) = vi.fn(
       (_message: unknown, callback?: (response: unknown) => void) => {
-        chrome.runtime.lastError = { message: 'Something went wrong' };
+        runtime.lastError = { message: 'Something went wrong' };
         callback?.(undefined);
-        chrome.runtime.lastError = undefined;
+        runtime.lastError = undefined;
       },
     );
 

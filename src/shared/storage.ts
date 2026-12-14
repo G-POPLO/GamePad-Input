@@ -11,7 +11,7 @@ export async function getStoredConfig(): Promise<UserConfig> {
 
   // Migrate legacy selectedAxes format
   if (!stored.axes && result[LEGACY_AXES_KEY]) {
-    const legacyAxes: number[] = result[LEGACY_AXES_KEY];
+    const legacyAxes = result[LEGACY_AXES_KEY] as number[];
     if (legacyAxes.length >= 2) {
       const [vertical, horizontal] = legacyAxes;
       if (vertical !== undefined && horizontal !== undefined) {

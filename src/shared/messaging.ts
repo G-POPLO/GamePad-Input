@@ -23,7 +23,7 @@ export async function sendTabMessage(tabId: number, payload: MessagePayload): Pr
 }
 
 export async function broadcastToAllTabs(payload: MessagePayload): Promise<void> {
-  let tabs: chrome.tabs.Tab[] = [];
+  let tabs: chrome.tabs.Tab[];
   try {
     tabs = await chrome.tabs.query({});
   } catch (error) {
