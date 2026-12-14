@@ -4,7 +4,7 @@ version: 2
 updates:
   # pnpm dependencies (root package.json)
   # Note: Dependabot uses the "npm" ecosystem for both npm and pnpm projects
-  - package-ecosystem: "pnpm"
+  - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "monthly"
